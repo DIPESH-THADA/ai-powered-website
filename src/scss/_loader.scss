@@ -1,0 +1,53 @@
+// ============================================================
+//  _loader.scss — Cinematic loading screen
+// ============================================================
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: v.$z-loader;
+  background: v.$c-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loader-logo {
+  font-family: v.$font-display;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  @include m.gradient-text(v.$c-orange, v.$c-red);
+  animation: neon-flicker 4s ease-in-out infinite;
+}
+
+.loader-bar-track {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, v.$c-orange, v.$c-red);
+  border-radius: 99px;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 10px v.$glow-o;
+  animation: loader-pulse 1s ease-in-out infinite;
+}
+
+.loader-text {
+  font-family: v.$font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: v.$c-dim;
+}

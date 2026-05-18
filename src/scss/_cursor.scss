@@ -1,0 +1,62 @@
+// ============================================================
+//  _cursor.scss — Custom cursor & mouse glow
+// ============================================================
+
+@use 'variables' as v;
+
+#cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: v.$z-cursor + 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: v.$c-orange;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  will-change: transform;
+}
+
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: v.$z-cursor;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 107, 43, 0.6);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    width  0.35s v.$ease-silk,
+    height 0.35s v.$ease-silk,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+#mouse-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 107, 43, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+// ── Hover state ──────────────────────────────────────────────
+body.cursor-hover {
+  #cursor-dot  { width: 14px; height: 14px; background: v.$c-cyan; }
+  #cursor-ring { width: 52px; height: 52px; border-color: rgba(0, 212, 255, 0.5); }
+}
+
+// ── Click state ──────────────────────────────────────────────
+body.cursor-click {
+  #cursor-dot  { width: 6px; height: 6px; }
+  #cursor-ring { width: 24px; height: 24px; }
+}

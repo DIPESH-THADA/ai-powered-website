@@ -1,0 +1,132 @@
+// ============================================================
+//  _nav.scss — Navigation bar
+// ============================================================
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: v.$z-nav;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 60px;
+  transition: padding 0.4s v.$ease-silk, background 0.4s ease, border-color 0.4s ease;
+
+  &.scrolled {
+    padding: 18px 60px;
+    background: rgba(5, 5, 7, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid v.$c-border;
+  }
+
+  @include m.bp-lg {
+    padding: 22px 32px;
+    &.scrolled { padding: 16px 32px; }
+  }
+
+  @include m.bp-sm {
+    padding: 18px 20px;
+    &.scrolled { padding: 14px 20px; }
+  }
+}
+
+// ── Logo ─────────────────────────────────────────────────────
+.nav-logo {
+  font-family: v.$font-display;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-mark {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, v.$c-orange, v.$c-red);
+  border-radius: v.$radius-sm;
+  @include m.flex-center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 0 20px v.$glow-o;
+}
+
+// ── Links ────────────────────────────────────────────────────
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+
+  a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: v.$c-muted;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+    @include m.transition(color);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: v.$c-orange;
+      transition: width 0.3s v.$ease-silk;
+    }
+
+    &:hover {
+      color: v.$c-white;
+      &::after { width: 100%; }
+    }
+  }
+
+  @include m.bp-md { display: none; }
+}
+
+// ── CTA ──────────────────────────────────────────────────────
+.nav-cta {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, v.$c-orange, v.$c-red);
+  border-radius: v.$radius-pill;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: #fff;
+  cursor: none;
+  box-shadow: 0 0 24px v.$glow-o;
+  @include m.transition(box-shadow, transform);
+
+  &:hover {
+    box-shadow: 0 0 40px v.$glow-o;
+    transform: translateY(-1px);
+  }
+}
+
+// ── Noise overlay ────────────────────────────────────────────
+#noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 192px;
+}
+
+// ── Canvas ───────────────────────────────────────────────────
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}

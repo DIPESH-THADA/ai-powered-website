@@ -1,0 +1,90 @@
+// ============================================================
+//  _variables.scss — Design tokens & global config
+// ============================================================
+
+// ── Colors ──────────────────────────────────────────────────
+$c-bg:       #050507;
+$c-surface:  #0a0a0f;
+$c-glass:    rgba(255, 255, 255, 0.04);
+$c-border:   rgba(255, 255, 255, 0.07);
+
+$c-orange:   #ff6b2b;
+$c-red:      #ff2d55;
+$c-blue:     #2d8fff;
+$c-cyan:     #00d4ff;
+$c-white:    #f0f0f8;
+$c-muted:    rgba(240, 240, 248, 0.45);
+$c-dim:      rgba(240, 240, 248, 0.18);
+
+$glow-o:     rgba(255, 107, 43, 0.35);
+$glow-b:     rgba(45, 143, 255, 0.35);
+$glow-r:     rgba(255, 45, 85, 0.35);
+$glow-c:     rgba(0, 212, 255, 0.35);
+
+// ── Typography ───────────────────────────────────────────────
+$font-display: 'Syne', sans-serif;
+$font-mono:    'Space Mono', monospace;
+$font-body:    'DM Sans', sans-serif;
+
+// ── Sizing ───────────────────────────────────────────────────
+$section-padding:  120px 60px;
+$section-padding-md: 80px 32px;
+$section-padding-sm: 60px 20px;
+$max-width: 1400px;
+
+// ── Easing ──────────────────────────────────────────────────
+$ease-silk:  cubic-bezier(0.22, 1, 0.36, 1);
+$ease-snap:  cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-in:    cubic-bezier(0.4, 0, 1, 1);
+$ease-out:   cubic-bezier(0, 0, 0.2, 1);
+
+// ── Breakpoints ──────────────────────────────────────────────
+$bp-xl:   1280px;
+$bp-lg:   1024px;
+$bp-md:   768px;
+$bp-sm:   480px;
+
+// ── Z-index scale ────────────────────────────────────────────
+$z-base:    0;
+$z-content: 2;
+$z-sticky:  10;
+$z-nav:     100;
+$z-overlay: 200;
+$z-cursor:  9998;
+$z-loader:  9000;
+
+// ── Border radius ────────────────────────────────────────────
+$radius-sm:  8px;
+$radius-md:  14px;
+$radius-lg:  20px;
+$radius-xl:  24px;
+$radius-pill: 100px;
+
+// ── Shadows ──────────────────────────────────────────────────
+$shadow-card:  0 8px 32px rgba(0, 0, 0, 0.5);
+$shadow-deep:  0 20px 60px rgba(0, 0, 0, 0.4);
+$shadow-glow-o: 0 0 40px $glow-o;
+$shadow-glow-b: 0 0 40px $glow-b;
+
+// ── CSS custom properties export ─────────────────────────────
+:root {
+  --c-bg:       #{$c-bg};
+  --c-surface:  #{$c-surface};
+  --c-glass:    #{$c-glass};
+  --c-border:   #{$c-border};
+  --c-orange:   #{$c-orange};
+  --c-red:      #{$c-red};
+  --c-blue:     #{$c-blue};
+  --c-cyan:     #{$c-cyan};
+  --c-white:    #{$c-white};
+  --c-muted:    #{$c-muted};
+  --c-dim:      #{$c-dim};
+  --glow-o:     #{$glow-o};
+  --glow-b:     #{$glow-b};
+  --glow-r:     #{$glow-r};
+  --font-display: #{$font-display};
+  --font-mono:    #{$font-mono};
+  --font-body:    #{$font-body};
+  --ease-silk: #{$ease-silk};
+  --ease-snap: #{$ease-snap};
+}

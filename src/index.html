@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NEXUS AI — Intelligence infrastructure for the next era. Sub-12ms latency, planetary scale, zero-trust security."/>
+  <meta name="theme-color" content="#050507"/>
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="NEXUS AI — Intelligence Redefined"/>
+  <meta property="og:description" content="The future thinks with you. Sub-12ms AI inference at planetary scale."/>
+  <meta property="og:type"        content="website"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+
+  <title>NEXUS AI — Intelligence Redefined</title>
+</head>
+<body>
+
+  <!-- ── LOADER ─────────────────────────────────────── -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-logo">NEXUS</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-text" id="loader-text">Initializing</div>
+  </div>
+
+  <!-- ── CURSOR ─────────────────────────────────────── -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <div id="mouse-glow"  aria-hidden="true"></div>
+
+  <!-- ── NOISE OVERLAY ──────────────────────────────── -->
+  <div id="noise" aria-hidden="true"></div>
+
+  <!-- ── CANVAS BACKGROUND ──────────────────────────── -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ── NAV ────────────────────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-logo">
+      <div class="nav-logo-mark" aria-hidden="true">N</div>
+      NEXUS
+    </div>
+    <ul class="nav-links" role="list">
+      <li><a href="#dashboard" class="hoverable">Platform</a></li>
+      <li><a href="#features"  class="hoverable">Features</a></li>
+      <li><a href="#timeline"  class="hoverable">Story</a></li>
+      <li><a href="#pricing"   class="hoverable">Pricing</a></li>
+      <li><a href="#contact"   class="hoverable">Contact</a></li>
+    </ul>
+    <button class="nav-cta magnetic hoverable" aria-label="Get Early Access">
+      Get Early Access
+    </button>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+
+    <div class="hero-badge" id="hero-badge">
+      <div class="hero-badge-dot" aria-hidden="true"></div>
+      AI-Powered Intelligence Platform · v3.0 Live
+    </div>
+
+    <h1 class="hero-title" id="hero-heading">
+      <span class="line"><span class="word">The Future</span></span>
+      <span class="line">
+        <span class="word gradient-text">Thinks</span>&nbsp;<span class="word">With</span>
+      </span>
+      <span class="line"><span class="word">You</span></span>
+    </h1>
+
+    <p class="hero-sub" id="hero-sub">
+      NEXUS fuses cutting-edge artificial intelligence with cinematic precision,
+      delivering insights that reshape how the world's boldest teams make decisions.
+    </p>
+
+    <div class="hero-ctas" id="hero-ctas">
+      <button class="btn-primary magnetic hoverable">Start for Free →</button>
+      <button class="btn-ghost  magnetic hoverable">Watch Demo</button>
+    </div>
+
+    <div class="hero-scroll" id="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── STATS ──────────────────────────────────────── -->
+  <div id="stats-band" role="region" aria-label="Key metrics">
+    <div class="stats-band-inner">
+      <div class="stat-item reveal">
+        <div class="stat-num" data-target="99.98" data-suffix="%">0</div>
+        <div class="stat-label">Uptime Guarantee</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num" data-target="4.2" data-suffix="B">0</div>
+        <div class="stat-label">Billion Queries Processed</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num" data-target="180" data-suffix="+">0</div>
+        <div class="stat-label">Countries Deployed</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num" data-target="12" data-suffix="ms">0</div>
+        <div class="stat-label">Millisecond Avg Latency</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ──────────────────────────────────── -->
+  <section id="dashboard" aria-labelledby="dashboard-heading">
+    <div class="dashboard-grid">
+
+      <div class="hud-panel reveal-scale" aria-hidden="true">
+        <div class="hud-bg"></div>
+        <div class="hud-corner hud-corner-tl"></div>
+        <div class="hud-corner hud-corner-tr"></div>
+        <div class="hud-corner hud-corner-bl"></div>
+        <div class="hud-corner hud-corner-br"></div>
+
+        <div class="radar-container">
+          <div class="radar-ring radar-ring-1"></div>
+          <div class="radar-ring radar-ring-2"></div>
+          <div class="radar-ring radar-ring-3"></div>
+          <div class="radar-ring radar-ring-4"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-dot" style="width:6px;height:6px;top:28%;left:62%"></div>
+          <div class="radar-dot" style="width:4px;height:4px;top:58%;left:38%;animation-delay:-2.3s"></div>
+          <div class="radar-dot" style="width:8px;height:8px;top:72%;left:55%;animation-delay:-0.5s"></div>
+          <div class="radar-dot" style="width:5px;height:5px;top:35%;left:32%;animation-delay:-1.8s"></div>
+        </div>
+
+        <div class="metric-card mc-1">
+          <div class="metric-card-label">Neural Load</div>
+          <div class="metric-card-value">94.2%</div>
+          <div class="metric-card-bar"><div class="metric-card-fill" style="width:94%"></div></div>
+        </div>
+        <div class="metric-card mc-2">
+          <div class="metric-card-label">Active Nodes</div>
+          <div class="metric-card-value">2,841</div>
+          <div class="metric-card-bar"><div class="metric-card-fill" style="width:73%;animation-delay:-1s"></div></div>
+        </div>
+        <div class="metric-card mc-3">
+          <div class="live-badge"><div class="live-dot"></div>Live</div>
+          <div class="metric-card-label" style="margin-top:8px">Throughput</div>
+          <div class="metric-card-value">1.4TB/s</div>
+        </div>
+      </div>
+
+      <div class="dashboard-info reveal-right">
+        <div class="section-label">AI Dashboard</div>
+        <h2 class="section-title" id="dashboard-heading">
+          Real-time intelligence<br/>at planetary scale
+        </h2>
+        <p class="section-body">
+          Monitor, orchestrate, and optimize your AI workloads through a unified dashboard
+          engineered for the demands of modern enterprise. No latency. No compromise. No limits.
+        </p>
+        <div class="chart-bars" aria-hidden="true">
+          <div class="bar" style="height:35%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:75%"></div>
+          <div class="bar" style="height:45%"></div>
+          <div class="bar" style="height:90%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:80%"></div>
+          <div class="bar" style="height:50%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:95%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar" style="height:40%"></div>
+        </div>
+        <div class="chart-legend">
+          <span>▲ 23.4% MoM</span>
+          <span class="c-orange">Peak: 1.4TB/s</span>
+          <span>Avg: 890GB/s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── FEATURES ───────────────────────────────────── -->
+  <section id="features" aria-labelledby="features-heading">
+    <div class="features-header reveal">
+      <div class="section-label">Features</div>
+      <h2 class="section-title" id="features-heading">Built for what's next</h2>
+      <p class="section-body center">
+        Every feature is engineered to push the boundary of what's possible
+        when intelligence meets infrastructure.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-orange" aria-hidden="true">⚡</div>
+        <h3 class="feature-title">Hyper-Speed Inference</h3>
+        <p class="feature-body">Sub-12ms response times across all model sizes. Parallel processing pipelines that scale elastically with your workload — from single requests to planetary throughput.</p>
+        <span class="feature-tag">12ms latency</span>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-blue" aria-hidden="true">🔮</div>
+        <h3 class="feature-title">Predictive Intelligence</h3>
+        <p class="feature-body">Models trained on your business context learn predictive patterns unique to your domain. Not generic AI — bespoke cognitive architecture built around your data.</p>
+        <span class="feature-tag">Custom training</span>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-red" aria-hidden="true">🛡️</div>
+        <h3 class="feature-title">Zero-Trust Security</h3>
+        <p class="feature-body">End-to-end encryption, cryptographic audit trails, and real-time threat intelligence. Compliance-ready for SOC2, HIPAA, GDPR, and all major regulatory frameworks.</p>
+        <span class="feature-tag">SOC2 certified</span>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-blue" aria-hidden="true">🌐</div>
+        <h3 class="feature-title">Edge Distribution</h3>
+        <p class="feature-body">Deploy intelligence at the edge across 180+ countries. Automatic geo-routing delivers optimal latency regardless of where your users are located on the planet.</p>
+        <span class="feature-tag">180+ PoPs</span>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-orange" aria-hidden="true">🔗</div>
+        <h3 class="feature-title">Seamless Integration</h3>
+        <p class="feature-body">REST, GraphQL, gRPC and SDK for Python, TypeScript, Rust, Go. Pre-built connectors for 500+ enterprise tools. Your stack, amplified by intelligence.</p>
+        <span class="feature-tag">500+ integrations</span>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon fi-red" aria-hidden="true">📊</div>
+        <h3 class="feature-title">Observability Suite</h3>
+        <p class="feature-body">Full-stack model observability with drift detection, performance regression alerts, and interactive explainability dashboards built for both engineers and executives.</p>
+        <span class="feature-tag">Real-time metrics</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── TIMELINE ───────────────────────────────────── -->
+  <section id="timeline" aria-labelledby="timeline-heading">
+    <div class="timeline-header reveal-left">
+      <div class="section-label">Our Journey</div>
+      <h2 class="section-title" id="timeline-heading">Milestones<br/>that matter</h2>
+      <p class="section-body">From a basement experiment to the backbone of global enterprise AI infrastructure.</p>
+    </div>
+
+    <div class="timeline-track" role="list">
+      <div class="tl-item" role="listitem">
+        <div class="tl-content">
+          <div class="tl-year">2019</div>
+          <h3 class="tl-title">The Spark</h3>
+          <p class="tl-desc">Four researchers leave academia with a shared vision: intelligence should be accessible, fast, and beautiful.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-empty"></div>
+        <div class="tl-dot blue" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2020</div>
+          <h3 class="tl-title">Series A · $24M</h3>
+          <p class="tl-desc">First institutional funding secured. Team grows to 40. NEXUS core architecture is designed and built from scratch.</p>
+        </div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-content">
+          <div class="tl-year">2021</div>
+          <h3 class="tl-title">Public Beta Launch</h3>
+          <p class="tl-desc">10,000 developers sign up in the first 72 hours. Processing 1 billion tokens per day by month's end.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-empty"></div>
+        <div class="tl-dot blue" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2022</div>
+          <h3 class="tl-title">Enterprise Expansion</h3>
+          <p class="tl-desc">Fortune 500 contracts signed. SOC2 Type II certified. Edge network expanded to 100+ regions worldwide.</p>
+        </div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-content">
+          <div class="tl-year">2023</div>
+          <h3 class="tl-title">Series C · $280M</h3>
+          <p class="tl-desc">Valuation crosses $2.4B. NEXUS processes over 1 trillion tokens. Named #1 AI Infrastructure by TechCrunch.</p>
+        </div>
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-empty"></div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-empty"></div>
+        <div class="tl-dot blue" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2024 →</div>
+          <h3 class="tl-title">NEXUS v3.0</h3>
+          <p class="tl-desc">Multimodal reasoning, real-time collaboration AI, and planetary-scale edge deployment. The next era begins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── TESTIMONIALS ───────────────────────────────── -->
+  <section id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="testimonials-header reveal">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title" id="testimonials-heading">Trusted by builders</h2>
+    </div>
+    <div class="testimonials-carousel" aria-label="Customer testimonials">
+      <div class="testimonials-track" id="testimonials-track">
+        <article class="testimonial-card">
+          <div class="tc-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="tc-quote">"NEXUS didn't just speed up our ML pipeline — it fundamentally changed how our engineers think about AI integration. We ship 10x faster."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar" aria-hidden="true">SR</div>
+            <div><cite class="tc-name">Sofia Reyes</cite><div class="tc-role">CTO, Meridian Health</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card">
+          <div class="tc-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="tc-quote">"The latency improvements alone justified the switch. But the observability suite? That's where NEXUS truly shines. Unprecedented visibility."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-blue" aria-hidden="true">JK</div>
+            <div><cite class="tc-name">James Kim</cite><div class="tc-role">VP Engineering, Stratum Capital</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card">
+          <div class="tc-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="tc-quote">"We evaluated 12 AI platforms. NEXUS was the only one where every single demo matched production reality. No smoke and mirrors. Just performance."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-red" aria-hidden="true">AL</div>
+            <div><cite class="tc-name">Aisha Laurent</cite><div class="tc-role">Director of AI, Vantage Labs</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card">
+          <div class="tc-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="tc-quote">"Our recommendation engine runs on NEXUS. Response times dropped from 340ms to 9ms. Conversion rate up 34% in the first quarter."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-purple" aria-hidden="true">MP</div>
+            <div><cite class="tc-name">Marco Pellegrini</cite><div class="tc-role">Head of Product, Volta Commerce</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card">
+          <div class="tc-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="tc-quote">"Security was our #1 concern. NEXUS's zero-trust architecture and cryptographic audit logs made our entire security team believers within a week."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-cyan" aria-hidden="true">ZN</div>
+            <div><cite class="tc-name">Zara Nkosi</cite><div class="tc-role">CISO, Arcturus Financial</div></div>
+          </footer>
+        </article>
+        <!-- Duplicate set for seamless infinite loop -->
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="tc-stars">★★★★★</div>
+          <blockquote class="tc-quote">"NEXUS didn't just speed up our ML pipeline — it fundamentally changed how our engineers think about AI integration. We ship 10x faster."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar">SR</div>
+            <div><cite class="tc-name">Sofia Reyes</cite><div class="tc-role">CTO, Meridian Health</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="tc-stars">★★★★★</div>
+          <blockquote class="tc-quote">"The latency improvements alone justified the switch. But the observability suite? That's where NEXUS truly shines. Unprecedented visibility."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-blue">JK</div>
+            <div><cite class="tc-name">James Kim</cite><div class="tc-role">VP Engineering, Stratum Capital</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="tc-stars">★★★★★</div>
+          <blockquote class="tc-quote">"We evaluated 12 AI platforms. NEXUS was the only one where every single demo matched production reality. No smoke and mirrors. Just performance."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-red">AL</div>
+            <div><cite class="tc-name">Aisha Laurent</cite><div class="tc-role">Director of AI, Vantage Labs</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="tc-stars">★★★★★</div>
+          <blockquote class="tc-quote">"Our recommendation engine runs on NEXUS. Response times dropped from 340ms to 9ms. Conversion rate up 34% in the first quarter."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-purple">MP</div>
+            <div><cite class="tc-name">Marco Pellegrini</cite><div class="tc-role">Head of Product, Volta Commerce</div></div>
+          </footer>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="tc-stars">★★★★★</div>
+          <blockquote class="tc-quote">"Security was our #1 concern. NEXUS's zero-trust architecture and cryptographic audit logs made our entire security team believers within a week."</blockquote>
+          <footer class="tc-author">
+            <div class="tc-avatar avatar-cyan">ZN</div>
+            <div><cite class="tc-name">Zara Nkosi</cite><div class="tc-role">CISO, Arcturus Financial</div></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── ABOUT ───────────────────────────────────────── -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="about-grid">
+      <div class="about-visual reveal-left" aria-hidden="true">
+        <svg class="svg-lines" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="240" cy="240" r="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <circle cx="240" cy="240" r="150" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <circle cx="240" cy="240" r="100" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <path d="M 80 240 Q 160 80 240 240 Q 320 400 400 240"  class="svg-line-path svl-orange" stroke-width="1.5"/>
+          <path d="M 240 40 Q 380 160 320 300 Q 260 440 80 380"  class="svg-line-path svl-blue"   stroke-width="1"/>
+          <path d="M 400 100 Q 200 200 300 360 Q 360 440 160 420" class="svg-line-path svl-red"    stroke-width="0.8"/>
+          <circle cx="240" cy="240" r="6" fill="rgba(255,107,43,0.8)" style="filter:drop-shadow(0 0 8px #ff6b2b)"/>
+          <circle cx="80"  cy="240" r="4" fill="rgba(45,143,255,0.8)"/>
+          <circle cx="400" cy="240" r="4" fill="rgba(255,45,85,0.8)"/>
+          <circle cx="240" cy="40"  r="3" fill="rgba(0,212,255,0.8)"/>
+          <circle cx="240" cy="440" r="3" fill="rgba(255,107,43,0.6)"/>
+        </svg>
+        <div class="about-card-stack">
+          <div class="mini-card">▸ Model accuracy: 99.7%</div>
+          <div class="mini-card">▸ 2,841 active inference nodes</div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="section-label">About NEXUS</div>
+        <h2 class="section-title" id="about-heading">Intelligence<br/>without limits</h2>
+        <p class="section-body">
+          We believe the next generation of human progress will be driven by organizations
+          that move faster, think deeper, and see further than their competition.
+          NEXUS exists to make that possible.
+        </p>
+        <p class="section-body" style="margin-top:16px">
+          Founded by researchers from MIT, DeepMind, and Stanford, we've spent five years building
+          the infrastructure layer that the AI era demands — fast, secure, and beautiful.
+        </p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num gradient-orange">320+</div>
+            <div class="about-stat-label">Team members</div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-stat">
+            <div class="about-stat-num gradient-blue">$580M</div>
+            <div class="about-stat-label">Total funding</div>
+          </div>
+          <div class="about-divider"></div>
+          <div class="about-stat">
+            <div class="about-stat-num gradient-red">5,000+</div>
+            <div class="about-stat-label">Enterprise clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── PRICING ─────────────────────────────────────── -->
+  <section id="pricing" aria-labelledby="pricing-heading">
+    <div class="pricing-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title" id="pricing-heading">Transparent. Scalable. Fair.</h2>
+      <p class="section-body center">Start free, scale infinitely. No hidden fees, no vendor lock-in.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-period">Forever free · No credit card</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pf-item"><div class="pf-check on">✓</div>1M tokens / month</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>3 AI models included</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>REST API access</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Community support</li>
+          <li class="pf-item"><div class="pf-check off">—</div>Edge deployment</li>
+          <li class="pf-item"><div class="pf-check off">—</div>Observability suite</li>
+        </ul>
+        <button class="btn-ghost hoverable full-width">Get started free</button>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-price orange">$299</div>
+        <div class="pricing-period">per month · billed annually</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pf-item"><div class="pf-check on">✓</div>100M tokens / month</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>All 40+ AI models</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>REST, GraphQL, gRPC</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Priority support (4hr SLA)</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Edge in 60+ regions</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Full observability suite</li>
+        </ul>
+        <button class="btn-primary hoverable full-width">Start 14-day trial →</button>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-period">Annual contract · Volume pricing</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pf-item"><div class="pf-check on">✓</div>Unlimited tokens</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Private model deployment</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Dedicated infrastructure</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>24/7 dedicated support</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Edge in 180+ regions</li>
+          <li class="pf-item"><div class="pf-check on">✓</div>Custom SLA + compliance</li>
+        </ul>
+        <button class="btn-ghost hoverable full-width">Contact sales</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ── CONTACT ─────────────────────────────────────── -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title" id="contact-heading">Let's build<br/>together</h2>
+        <p class="section-body">
+          Whether you're exploring NEXUS for the first time or scaling to billions of inferences,
+          our team is ready to help you move fast.
+        </p>
+        <div class="contact-links">
+          <div class="contact-link-item hoverable">
+            <div class="cli-icon" aria-hidden="true">✉</div>
+            <div><div class="cli-label">Email us</div><div class="cli-text">hello@nexus-ai.io</div></div>
+          </div>
+          <div class="contact-link-item hoverable">
+            <div class="cli-icon" aria-hidden="true">📞</div>
+            <div><div class="cli-label">Call sales</div><div class="cli-text">+1 (415) 555-NEXUS</div></div>
+          </div>
+          <div class="contact-link-item hoverable">
+            <div class="cli-icon" aria-hidden="true">📍</div>
+            <div><div class="cli-label">HQ</div><div class="cli-text">San Francisco · London · Singapore</div></div>
+          </div>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form reveal-right" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="first-name">First Name</label>
+            <input class="form-input hoverable" type="text" id="first-name" name="firstName" placeholder="Sofia" autocomplete="given-name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="last-name">Last Name</label>
+            <input class="form-input hoverable" type="text" id="last-name" name="lastName" placeholder="Reyes" autocomplete="family-name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Work Email</label>
+          <input class="form-input hoverable" type="email" id="email" name="email" placeholder="sofia@company.com" autocomplete="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="company">Company</label>
+          <input class="form-input hoverable" type="text" id="company" name="company" placeholder="Meridian Health" autocomplete="organization"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-textarea hoverable" id="message" name="message" placeholder="Tell us about your use case and scale requirements…"></textarea>
+        </div>
+        <button type="submit" class="form-submit hoverable">Send Message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="footer-left">
+      <div class="nav-logo">
+        <div class="nav-logo-mark" aria-hidden="true">N</div>
+        NEXUS
+      </div>
+      <p class="footer-tagline">Intelligence infrastructure for the next era.</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#" class="hoverable">Privacy</a>
+        <a href="#" class="hoverable">Terms</a>
+        <a href="#" class="hoverable">Security</a>
+        <a href="#" class="hoverable">Status</a>
+        <a href="#" class="hoverable">Blog</a>
+      </nav>
+      <p class="footer-copy">© 2024 Nexus AI, Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

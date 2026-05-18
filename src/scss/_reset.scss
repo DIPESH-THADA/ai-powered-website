@@ -1,0 +1,111 @@
+// ============================================================
+//  _reset.scss — Base reset & global element styles
+// ============================================================
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; // Lenis takes over smooth scroll
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: v.$c-bg;
+  color: v.$c-white;
+  font-family: v.$font-body;
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @include m.scrollbar;
+}
+
+::selection {
+  background: rgba(255, 107, 43, 0.3);
+  color: v.$c-white;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: none;
+  font-family: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+  line-height: 1;
+}
+
+blockquote {
+  font-style: normal;
+}
+
+cite {
+  font-style: normal;
+}
+
+// ── Section divider ──────────────────────────────────────────
+.section-divider {
+  height: 1px;
+  background: v.$c-border;
+  max-width: v.$max-width;
+  margin: 0 auto;
+  position: relative;
+  z-index: v.$z-content;
+}
+
+// ── Color utility ────────────────────────────────────────────
+.c-orange { color: v.$c-orange; }
+.c-blue   { color: v.$c-blue; }
+.c-red    { color: v.$c-red; }
+.c-cyan   { color: v.$c-cyan; }
+.c-muted  { color: v.$c-muted; }
+
+// ── Reveal base states (before GSAP animates them in) ────────
+.reveal       { opacity: 0; transform: translateY(50px); }
+.reveal-left  { opacity: 0; transform: translateX(-60px); }
+.reveal-right { opacity: 0; transform: translateX(60px); }
+.reveal-scale { opacity: 0; transform: scale(0.9); }
+
+// ── Full-width utility ───────────────────────────────────────
+.full-width { width: 100%; }
+
+// ── Center text ──────────────────────────────────────────────
+.center { text-align: center; margin-left: auto; margin-right: auto; }

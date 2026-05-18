@@ -1,0 +1,23 @@
+// ============================================================
+//  main.scss — Entry point
+//  Import order matters for cascade correctness
+// ============================================================
+
+// 1. Design tokens
+@use 'variables';
+
+// 2. Utilities & helpers
+@use 'mixins';
+
+// 3. Base / reset
+@use 'reset';
+
+// 4. Keyframe animations (used by all modules)
+@use 'animations';
+
+// 5. Feature modules
+@use 'loader';
+@use 'cursor';
+@use 'nav';
+@use 'hero';
+@use 'sections';

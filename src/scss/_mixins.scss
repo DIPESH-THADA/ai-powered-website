@@ -1,0 +1,131 @@
+// ============================================================
+//  _mixins.scss — Reusable SCSS mixins
+// ============================================================
+
+@use 'sass:list';
+@use 'variables' as v;
+
+// ── Media queries ────────────────────────────────────────────
+@mixin bp-xl  { @media (max-width: #{v.$bp-xl})  { @content; } }
+@mixin bp-lg  { @media (max-width: #{v.$bp-lg})  { @content; } }
+@mixin bp-md  { @media (max-width: #{v.$bp-md})  { @content; } }
+@mixin bp-sm  { @media (max-width: #{v.$bp-sm})  { @content; } }
+
+// ── Gradient text ────────────────────────────────────────────
+@mixin gradient-text($from, $to, $dir: 135deg) {
+  background: linear-gradient(#{$dir}, #{$from}, #{$to});
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// ── Glassmorphism panel ──────────────────────────────────────
+@mixin glass($blur: 12px, $bg: v.$c-glass, $border: v.$c-border) {
+  background: $bg;
+  border: 1px solid $border;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// ── Neon glow ────────────────────────────────────────────────
+@mixin glow($color, $size: 20px) {
+  box-shadow: 0 0 #{$size} #{$color};
+}
+
+// ── Flex center ──────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ── Absolute fill ────────────────────────────────────────────
+@mixin fill {
+  position: absolute;
+  inset: 0;
+}
+
+// ── Section label ────────────────────────────────────────────
+@mixin section-label {
+  font-family: v.$font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: v.$c-orange;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: v.$c-orange;
+  }
+}
+
+// ── Transition standard ──────────────────────────────────────
+@mixin transition($props...) {
+  $result: ();
+  @each $prop in $props {
+    $result: list.append($result, #{$prop} 0.3s #{v.$ease-silk}, comma);
+  }
+  transition: $result;
+}
+
+// ── GPU-accelerated animation ────────────────────────────────
+@mixin gpu {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+// ── Float animation ──────────────────────────────────────────
+@mixin float($duration: 6s, $distance: 12px) {
+  animation: float-anim #{$duration} ease-in-out infinite;
+
+  @keyframes float-anim {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-#{$distance}); }
+  }
+}
+
+// ── Pulse glow ───────────────────────────────────────────────
+@mixin pulse-glow($color, $size: 8px) {
+  animation: pulse-glow-anim 2s ease-in-out infinite;
+
+  @keyframes pulse-glow-anim {
+    0%, 100% { box-shadow: 0 0 #{$size}      #{$color}; }
+    50%       { box-shadow: 0 0 #{$size * 2} #{$color}; }
+  }
+}
+
+// ── Truncate text ────────────────────────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ── Scrollbar hidden ─────────────────────────────────────────
+@mixin scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// ── Custom scrollbar ─────────────────────────────────────────
+@mixin scrollbar($width: 3px, $color: v.$c-orange, $track: v.$c-bg) {
+  scrollbar-width: thin;
+  scrollbar-color: $color $track;
+
+  &::-webkit-scrollbar       { width: $width; }
+  &::-webkit-scrollbar-track { background: $track; }
+  &::-webkit-scrollbar-thumb { background: $color; border-radius: 99px; }
+}

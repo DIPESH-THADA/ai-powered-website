@@ -1,0 +1,97 @@
+// ============================================================
+//  _animations.scss — All keyframe animations
+// ============================================================
+
+@use 'variables' as v;
+
+// ── Pulse dot ────────────────────────────────────────────────
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+// ── Gradient shift ───────────────────────────────────────────
+@keyframes gradient-shift {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+// ── Orbit float ──────────────────────────────────────────────
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+// ── Scroll indicator ─────────────────────────────────────────
+@keyframes scroll-anim {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+// ── Radar spin ───────────────────────────────────────────────
+@keyframes radar-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Blink dot (radar blips) ──────────────────────────────────
+@keyframes blink-dot {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 1; }
+}
+
+// ── Bar fill animation ───────────────────────────────────────
+@keyframes bar-fill {
+  0%   { width: 45%; }
+  100% { width: 92%; }
+}
+
+// ── Chart bar animation ──────────────────────────────────────
+@keyframes bar-anim {
+  0%   { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+// ── Testimonials scroll ──────────────────────────────────────
+@keyframes scroll-track {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+// ── SVG path draw ────────────────────────────────────────────
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+// ── Float card ───────────────────────────────────────────────
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+// ── Shimmer ──────────────────────────────────────────────────
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+// ── Spin (slow rotation) ─────────────────────────────────────
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Neon flicker ─────────────────────────────────────────────
+@keyframes neon-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%            { opacity: 0.6; }
+  97%            { opacity: 1; }
+  98%            { opacity: 0.7; }
+}
+
+// ── Loader bar ───────────────────────────────────────────────
+@keyframes loader-pulse {
+  0%, 100% { box-shadow: 0 0 10px v.$glow-o; }
+  50%       { box-shadow: 0 0 24px v.$glow-o; }
+}

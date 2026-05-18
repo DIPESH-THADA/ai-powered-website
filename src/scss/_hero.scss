@@ -1,0 +1,231 @@
+// ============================================================
+//  _hero.scss — Hero section
+// ============================================================
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  overflow: hidden;
+  z-index: v.$z-content;
+}
+
+// ── Animated grid background ─────────────────────────────────
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.35;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+}
+
+// ── Orbs ─────────────────────────────────────────────────────
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+
+  &-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 107, 43, 0.18), transparent 70%);
+    top: 10%;
+    left: -5%;
+    animation: float-orb 10s ease-in-out infinite;
+  }
+
+  &-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(45, 143, 255, 0.14), transparent 70%);
+    top: -10%;
+    right: -8%;
+    animation: float-orb 13s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  &-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.12), transparent 70%);
+    bottom: 15%;
+    right: 10%;
+    animation: float-orb 9s ease-in-out infinite;
+    animation-delay: -6s;
+  }
+}
+
+// ── Badge ────────────────────────────────────────────────────
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  @include m.glass;
+  border-radius: v.$radius-pill;
+  font-family: v.$font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: v.$c-cyan;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: v.$c-cyan;
+  box-shadow: 0 0 8px v.$c-cyan;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+// ── Title ────────────────────────────────────────────────────
+.hero-title {
+  font-family: v.$font-display;
+  font-size: clamp(3.2rem, 9vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+  position: relative;
+
+  .line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .word {
+    display: inline-block;
+    transform: translateY(110%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, v.$c-orange 0%, v.$c-red 50%, v.$c-blue 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 5s ease-in-out infinite alternate;
+  }
+}
+
+// ── Sub copy ─────────────────────────────────────────────────
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300;
+  color: v.$c-muted;
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+// ── CTAs ─────────────────────────────────────────────────────
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+// ── Scroll indicator ─────────────────────────────────────────
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+
+  span {
+    font-family: v.$font-mono;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: v.$c-dim;
+  }
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, v.$c-dim, transparent);
+  animation: scroll-anim 2s ease-in-out infinite;
+}
+
+// ── Buttons (shared) ─────────────────────────────────────────
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 40px;
+  border-radius: v.$radius-pill;
+  background: linear-gradient(135deg, v.$c-orange, v.$c-red);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fff;
+  cursor: none;
+  box-shadow: 0 0 40px v.$glow-o, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  @include m.transition(box-shadow, transform);
+
+  &::before {
+    content: '';
+    @include m.fill;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    box-shadow: 0 0 64px v.$glow-o;
+    transform: translateY(-2px);
+    &::before { opacity: 1; }
+  }
+}
+
+.btn-ghost {
+  padding: 15px 36px;
+  border-radius: v.$radius-pill;
+  border: 1px solid v.$c-border;
+  @include m.glass;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: v.$c-muted;
+  cursor: none;
+  @include m.transition(border-color, color, background, transform);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: v.$c-white;
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+  }
+}
